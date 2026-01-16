@@ -1,0 +1,74 @@
+points = []
+team_name = []
+point_rank = []
+competitors = []
+
+# ---- LAMBDA ----
+equal = lambda: print("=" * 60)
+
+
+# functions
+def teams():
+    for i in range (4):
+        i = input ("What is the team name: ")
+        team_name.append(i)
+def point():
+    for i in range (4):
+        i = int (input("What was there score (1 - 10): "))
+        points.append(i)
+def compet():
+    for i in range (20):
+        i = input(f"{i + 1}player name for competition: ")
+        competitors.append(i)
+def rt_tuple(x):
+    tuple(x)
+    return x
+
+equal()
+event = input("What event are you in: ") 
+equal()
+teams()
+equal()
+compet()
+equal()
+point()
+equal()
+print ("You are in for", event,)
+print("These are the teams", team_name)
+equal()
+
+for i in points:
+
+    if i >5:
+        pt = "rank3"
+        point_rank.append(pt)
+    elif i ==5:
+        pt = "rank2"
+        point_rank.append(pt)
+    elif i <5:
+        pt = "rank1"
+        point_rank.append(pt)
+    else:
+        pt = "unranked"
+        point_rank.append(pt)
+
+#prints of databases
+print(team_name)
+equal()
+comp = rt_tuple(x=(competitors[0:5], competitors[5:10], competitors[10:15], competitors[15:20]))
+print(comp)
+equal()
+print(points)
+equal()
+print(point_rank)
+
+
+print ("Your scores for",event,"are:")
+team = list(zip(team_name, points, point_rank, comp))
+for TN, PT, PR, COP in team: #score board so that people can view thier scores
+    print(f"""
+Team: {TN}.
+competition player: {COP}
+Points: {PT}.
+Rank: {PR}
+""")
